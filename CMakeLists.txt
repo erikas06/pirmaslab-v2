@@ -13,6 +13,38 @@ add_executable(programa
     failai.cpp
 )
 
+set(BENCHMARK_SOURCES
+    benchmarks/studentas_comparison.cpp
+    studentas.cpp
+)
+
+foreach(OPT_LEVEL IN ITEMS 1 2 3)
+    set(BENCHMARK_TARGET "studentas_benchmark_O${OPT_LEVEL}")
+    add_executable(${BENCHMARK_TARGET} ${BENCHMARK_SOURCES})
+    target_include_directories(${BENCHMARK_TARGET} PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+    )
+    target_compile_definitions(${BENCHMARK_TARGET} PRIVATE
+        STUDENTAS_BENCH_OPT_LEVEL=${OPT_LEVEL}
+    )
+
+    if(MSVC)
+        if(OPT_LEVEL EQUAL 1)
+            set(BENCHMARK_OPT_FLAG "/O1")
+        elseif(OPT_LEVEL EQUAL 2)
+            set(BENCHMARK_OPT_FLAG "/O2")
+        else()
+            set(BENCHMARK_OPT_FLAG "/Ox")
+        endif()
+        target_compile_options(${BENCHMARK_TARGET} PRIVATE ${BENCHMARK_OPT_FLAG})
+        target_compile_options(${BENCHMARK_TARGET} PRIVATE /W4)
+    else()
+        set(BENCHMARK_OPT_FLAG "-O${OPT_LEVEL}")
+        target_compile_options(${BENCHMARK_TARGET} PRIVATE ${BENCHMARK_OPT_FLAG})
+        target_compile_options(${BENCHMARK_TARGET} PRIVATE -Wall -Wextra)
+    endif()
+endforeach()
+
 if(MSVC)
     target_compile_options(programa PRIVATE /W4)
 else()
