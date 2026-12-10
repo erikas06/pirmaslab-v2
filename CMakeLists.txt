@@ -45,6 +45,23 @@ foreach(OPT_LEVEL IN ITEMS 1 2 3)
     endif()
 endforeach()
 
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(studentas_tests
+        tests/studentas_tests.cpp
+        studentas.cpp
+    )
+    target_include_directories(studentas_tests PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+    )
+    if(MSVC)
+        target_compile_options(studentas_tests PRIVATE /W4)
+    else()
+        target_compile_options(studentas_tests PRIVATE -Wall -Wextra)
+    endif()
+    add_test(NAME studentas_tests COMMAND studentas_tests)
+endif()
+
 if(MSVC)
     target_compile_options(programa PRIVATE /W4)
 else()
