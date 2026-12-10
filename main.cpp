@@ -36,9 +36,13 @@ void vykdytiPrograma(Konteineris& studentai) {
                 Studentas studentas{};
 
                 cout << "Iveskite studento varda: ";
-                cin >> studentas.vardas;
+                string vardas;
+                cin >> vardas;
+                studentas.setVardas(vardas);
                 cout << "Iveskite studento pavarde: ";
-                cin >> studentas.pavarde;
+                string pavarde;
+                cin >> pavarde;
+                studentas.setPavarde(pavarde);
 
                 cout << "Pasirinkite pazymiu ivedimo buda:\n"
                      << "1 - Ivesti pazymius paciam\n"
@@ -57,19 +61,21 @@ void vykdytiPrograma(Konteineris& studentai) {
                     int pazymys;
                     while (true) {
                         cin >> pazymys;
-                        if (pazymys == 0 && !studentas.nd.empty()) break;
+                        if (pazymys == 0 && !studentas.getNd().empty()) break;
                         if (pazymys >= 1 && pazymys <= 10)
-                            studentas.nd.push_back(pazymys);
+                            studentas.pridetiNdPazymi(pazymys);
                         else
                             cout << "Pazymys turi buti nuo 1 iki 10. Jei baigete, iveskite 0.\n";
                     }
 
                     cout << "Iveskite egzamino pazymi: ";
                     do {
-                        cin >> studentas.egzaminas;
-                        if (studentas.egzaminas < 1 || studentas.egzaminas > 10)
+                        int egzaminas;
+                        cin >> egzaminas;
+                        studentas.setEgzaminas(egzaminas);
+                        if (egzaminas < 1 || egzaminas > 10)
                             cout << "Pazymys turi buti nuo 1 iki 10: ";
-                    } while (studentas.egzaminas < 1 || studentas.egzaminas > 10);
+                    } while (studentas.getEgzaminas() < 1 || studentas.getEgzaminas() > 10);
                 } else {
                     int kiekis;
                     do {
@@ -77,7 +83,7 @@ void vykdytiPrograma(Konteineris& studentai) {
                         cin >> kiekis;
                     } while (kiekis <= 0);
 
-                    generuotiPazymius(studentas, kiekis);
+                    studentas.generuotiPazymius(kiekis);
                 }
 
                 studentai.push_back(studentas);
@@ -177,13 +183,13 @@ void vykdytiPrograma(Konteineris& studentai) {
     vector<pair<Studentas, double>> galutiniaiRezultatai;
 
     for (const Studentas& s : studentai) {
-        if (s.nd.empty()) continue;
+        if (s.getNd().empty()) continue;
 
         double ndVidurkis = 0.0;
-        for (int pazymys : s.nd) ndVidurkis += pazymys;
-        ndVidurkis /= s.nd.size();
+        for (int pazymys : s.getNd()) ndVidurkis += pazymys;
+        ndVidurkis /= s.getNd().size();
 
-        vector<int> pazymiai = s.nd;
+        vector<int> pazymiai = s.getNd();
         sort(pazymiai.begin(), pazymiai.end());
 
         double ndMediana;
@@ -192,8 +198,8 @@ void vykdytiPrograma(Konteineris& studentai) {
         else ndMediana = (pazymiai[n / 2 - 1] + pazymiai[n / 2]) / 2.0;
 
         double galutinis = pasirinkimas == 1
-            ? 0.4 * ndVidurkis + 0.6 * s.egzaminas
-            : 0.4 * ndMediana + 0.6 * s.egzaminas;
+            ? 0.4 * ndVidurkis + 0.6 * s.getEgzaminas()
+            : 0.4 * ndMediana + 0.6 * s.getEgzaminas();
 
         galutiniaiRezultatai.push_back({s, galutinis});
     }
@@ -214,8 +220,8 @@ void vykdytiPrograma(Konteineris& studentai) {
     rezultatuFailas << fixed << setprecision(2);
 
     for (const auto& r : galutiniaiRezultatai) {
-        rezultatuFailas << left << setw(20) << r.first.vardas
-                        << setw(20) << r.first.pavarde
+        rezultatuFailas << left << setw(20) << r.first.getVardas()
+                        << setw(20) << r.first.getPavarde()
                         << setw(15) << r.second << endl;
     }
 

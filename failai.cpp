@@ -28,15 +28,15 @@ namespace {
     };
 
     double galutinisVidurkis(const Studentas& s) {
-        if (s.nd.empty()) return 0.0;
+        if (s.getNd().empty()) return 0.0;
 
         double suma = 0.0;
 
-        for (int pazymys : s.nd)
+        for (int pazymys : s.getNd())
             suma += pazymys;
 
-        return 0.4 * (suma / s.nd.size()) +
-               0.6 * s.egzaminas;
+        return 0.4 * (suma / s.getNd().size()) +
+               0.6 * s.getEgzaminas();
     }
 
     // Studentu identifikatoriaus hash apskaiciavimas.
@@ -53,8 +53,8 @@ namespace {
             hash *= 1099511628211ULL;
         };
 
-        pridetiSimbolius(s.vardas);
-        pridetiSimbolius(s.pavarde);
+        pridetiSimbolius(s.getVardas());
+        pridetiSimbolius(s.getPavarde());
 
         return hash;
     }
@@ -85,7 +85,7 @@ namespace {
         EtaloniniaiRezultatai etalonas;
 
         for (const Studentas& s : studentai) {
-            if (s.nd.empty())
+            if (s.getNd().empty())
                 continue;
 
             if (galutinisVidurkis(s) < 5.0)
@@ -119,7 +119,7 @@ namespace {
         EtaloniniaiRezultatai gauti;
 
         for (const Studentas& s : silpni) {
-            if (s.nd.empty() || galutinisVidurkis(s) >= 5.0) {
+            if (s.getNd().empty() || galutinisVidurkis(s) >= 5.0) {
                 throw runtime_error(
                     "Silpnu studentu grupeje aptiktas neteisingas studentas.");
             }
@@ -128,7 +128,7 @@ namespace {
         }
 
         for (const Studentas& s : stiprus) {
-            if (s.nd.empty() || galutinisVidurkis(s) < 5.0) {
+            if (s.getNd().empty() || galutinisVidurkis(s) < 5.0) {
                 throw runtime_error(
                     "Stipriu studentu grupeje aptiktas neteisingas studentas.");
             }
@@ -166,20 +166,9 @@ namespace {
 
         while (getline(failas, eilute)) {
             stringstream ss(eilute);
-            Studentas studentas{};
+            Studentas studentas(ss);
 
-            ss >> studentas.vardas >> studentas.pavarde;
-
-            int pazymys;
-            vector<int> pazymiai;
-
-            while (ss >> pazymys)
-                pazymiai.push_back(pazymys);
-
-            if (!pazymiai.empty()) {
-                studentas.egzaminas = pazymiai.back();
-                pazymiai.pop_back();
-                studentas.nd = move(pazymiai);
+            if (studentas.turiEgzaminoPazymi()) {
                 studentai.push_back(move(studentas));
             }
         }
@@ -211,7 +200,7 @@ namespace {
         kieti.clear();
 
         for (const Studentas& studentas : studentai) {
-            if (studentas.nd.empty())
+            if (studentas.getNd().empty())
                 continue;
 
             if (galutinisVidurkis(studentas) < 5.0)
@@ -229,10 +218,10 @@ namespace {
             const Studentas& b) {
 
             if (pasirinkimas == 1)
-                return a.pavarde < b.pavarde;
+                return a.getPavarde() < b.getPavarde();
 
             if (pasirinkimas == 2)
-                return a.vardas < b.vardas;
+                return a.getVardas() < b.getVardas();
 
             return galutinisVidurkis(a) <
                    galutinisVidurkis(b);
@@ -269,8 +258,8 @@ namespace {
         failas << fixed << setprecision(2);
 
         for (const Studentas& s : studentai) {
-            failas << left << setw(20) << s.vardas
-                   << setw(20) << s.pavarde
+            failas << left << setw(20) << s.getVardas()
+                   << setw(20) << s.getPavarde()
                    << setw(15) << galutinisVidurkis(s)
                    << '\n';
         }
@@ -564,7 +553,7 @@ void padalintiStudentusStrategija2(
     for (auto it = studentai.begin();
          it != studentai.end(); ++it) {
 
-        if (it->nd.empty())
+        if (it->getNd().empty())
             continue;
 
         if (galutinisVidurkis(*it) < 5.0) {
@@ -590,7 +579,7 @@ void padalintiStudentusStrategija2(
     for (auto it = studentai.begin();
          it != studentai.end();) {
 
-        if (it->nd.empty()) {
+        if (it->getNd().empty()) {
             it = studentai.erase(it);
         }
         else if (galutinisVidurkis(*it) < 5.0) {
@@ -616,7 +605,7 @@ void padalintiStudentusStrategija3(
         studentai.begin(),
         studentai.end(),
         [](const Studentas& studentas) {
-            return !studentas.nd.empty() &&
+            return !studentas.getNd().empty() &&
                    galutinisVidurkis(studentas) < 5.0;
         });
 
@@ -626,7 +615,7 @@ void padalintiStudentusStrategija3(
         make_move_iterator(riba));
 
     for (auto it = riba; it != studentai.end(); ++it) {
-        if (!it->nd.empty())
+        if (!it->getNd().empty())
             kieti.push_back(move(*it));
     }
 
@@ -647,7 +636,7 @@ void padalintiStudentusStrategija3(
 
         auto dabartinis = it++;
 
-        if (dabartinis->nd.empty()) {
+        if (dabartinis->getNd().empty()) {
             studentai.erase(dabartinis);
         }
         else if (galutinisVidurkis(*dabartinis) < 5.0) {
