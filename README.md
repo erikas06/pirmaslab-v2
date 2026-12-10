@@ -1,8 +1,51 @@
-# Studentų rezultatų apdorojimo programa – v1.0
+# Studentų rezultatų apdorojimo programa – v1.1
 
 ## Projekto aprašymas
 
 Programa skirta studentų namų darbų ir egzamino rezultatams įvesti, saugoti, apskaičiuoti galutinį įvertinimą bei suskirstyti studentus į dvi grupes.
+
+## v1.1 pakeitimai
+
+`Studentas` pakeistas iš `struct` į klasę. Vardas, pavardė, namų darbų pažymiai ir egzamino pažymys yra privatūs. Klasė turi numatytąjį ir duomenų srauto konstruktorius, destruktorių, `const` getterius bei duomenų nustatymo metodus. Kopijavimo ir perkėlimo operacijos išlaiko suderinamumą su `std::vector` ir `std::list`.
+
+Pridėti automatiniai `Studentas` testai: jie tikrina srauto konstruktorių, pažymių generavimo pakartojimą bei kopijavimą ir perkėlimą abiejuose konteineriuose.
+
+## `struct` ir `class` našumo palyginimas
+
+Palygintas ankstesnės v1.0 duomenų struktūros atitikmuo (`struct_v10`) su v1.1 `Studentas` klase (`class_v11`). Abiem atvejais naudoti vienodi, deterministiškai sudaryti studentų duomenys: vardas, pavardė, 15 ND pažymių ir egzamino pažymys. Matavimai atlikti `std::vector` konteineryje, kad būtų lyginamos studentų reprezentacijos, o ne skirtingų konteinerių paskirstymo savybės.
+
+Matuotos trys operacijos:
+
+- **Kūrimas** – studentų objektų sudarymas ir užpildymas.
+- **Skaičiavimas** – galutinio balo apskaičiavimas iš ND vidurkio ir egzamino pažymio, kartu suskaičiuojant silpnus studentus.
+- **Kopijavimas** – viso studentų `vector` nukopijavimas.
+
+Kiekvienas bandymas pakartotas penkis kartus. `struct` ir `class` eiliškumas kartojimuose kaitaliotas. Lentelėje pateiktos penkių matavimų medianos sekundėmis; visi atskiri matavimai išsaugoti CSV failuose. Kiekvienoje poroje gauta vienoda kontrolinė suma ir vienodas silpnų studentų skaičius.
+
+| Optimizavimas | Studentų sk. | `struct` kūrimas | `class` kūrimas | `struct` skaičiavimas | `class` skaičiavimas | `struct` kopijavimas | `class` kopijavimas |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| O1 | 100 000 | 0,026924 | 0,027981 | 0,003662 | 0,004210 | 0,014833 | 0,017038 |
+| O1 | 1 000 000 | 0,297726 | 0,281382 | 0,032894 | 0,038343 | 0,153366 | 0,157190 |
+| O2 | 100 000 | 0,023695 | 0,023656 | 0,003308 | 0,003762 | 0,013444 | 0,014235 |
+| O2 | 1 000 000 | 0,252597 | 0,250516 | 0,033925 | 0,035392 | 0,157568 | 0,145448 |
+| O3 | 100 000 | 0,023940 | 0,025454 | 0,003857 | 0,004096 | 0,015521 | 0,015196 |
+| O3 | 1 000 000 | 0,240172 | 0,250228 | 0,030514 | 0,032053 | 0,140082 | 0,152458 |
+
+Kūrimo ir kopijavimo laikai tarp reprezentacijų kinta nežymiai ir nevienodai, todėl pagal šį bandymą negalima teigti, kad viena visada greitesnė. Klasės skaičiavimo laikas šiame projekte šiek tiek didesnis: jos getteriai apibrėžti atskirame `.cpp` faile ir matuojant kompiliuoti be LTO, todėl kompiliatorius negali jų įterpti į skaičiavimo ciklą. Tai atspindi dabartinį projekto išdėstymą. Privačių laukų naudojimas savaime negarantuoja tokios kainos: metodų apibrėžimas antraštėje arba LTO gali pakeisti optimizavimo galimybes.
+
+Bandymams naudotas GCC 16.1.0 (MSYS2), C++17 ir tiesiogiai pritaikytos `-O1`, `-O2` bei `-O3` vėliavėlės. Naudota projekto kompiuterio konfigūracija, aprašyta žemiau esančiame techninės įrangos skyriuje. Rezultatai priklauso nuo kompiliatoriaus, sistemos apkrovos ir aparatinės įrangos, todėl reikėtų juos laikyti šio bandymo matavimais, o ne universaliais klasės ir struktūros skirtumais.
+
+Neapdoroti rezultatai: [O1 CSV](docs/studentas_comparison_O1.csv), [O2 CSV](docs/studentas_comparison_O2.csv), [O3 CSV](docs/studentas_comparison_O3.csv).
+
+### Kompiliavimas ir bandymų paleidimas
+
+```powershell
+cmake -S . -B build-v11
+cmake --build build-v11 --config Release
+ctest --test-dir build-v11 -C Release --output-on-failure
+```
+
+Benchmarkų vykdomieji failai yra `studentas_benchmark_O1`, `studentas_benchmark_O2` ir `studentas_benchmark_O3`. Kiekvienas priima pasirenkamą CSV kelio argumentą; be jo sukuria atitinkamo optimizavimo lygio CSV dabartiniame kataloge.
 
 Šioje versijoje įgyvendintos ir palygintos trys studentų skirstymo strategijos, naudojant `std::vector` ir `std::list` konteinerius. Atlikti našumo testai su penkiais skirtingais studentų duomenų kiekiais.
 
