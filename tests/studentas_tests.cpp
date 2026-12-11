@@ -1,4 +1,5 @@
 #include "studentas.h"
+#include "zmogus.h"
 
 #include <fstream>
 #include <iostream>
@@ -7,6 +8,10 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include <type_traits>
+
+static_assert(std::is_abstract_v<Žmogus>, "Žmogus turi buti abstrakti klase");
+static_assert(!std::is_default_constructible_v<Žmogus>, "Žmogus objekto kurti negalima");
 
 namespace {
 bool patikrinti(bool salyga, const char* aprasymas) {
@@ -52,6 +57,13 @@ int main() {
     isvedimoSrautas << pirmasIrasas;
     if (!patikrinti(isvedimoSrautas.str() == "Ada Lovelace 8 9 10",
                     "operator<< suformuoja duomenu eilute"))
+        return 4;
+
+    std::ostringstream polimorfinisSrautas;
+    const Žmogus& asmuo = pirmasIrasas;
+    polimorfinisSrautas << asmuo;
+    if (!patikrinti(polimorfinisSrautas.str() == isvedimoSrautas.str(),
+                    "abstrakti bazine klase isveda Studentas duomenis polimorfiskai"))
         return 4;
 
     const std::string bandomojoFailoPavadinimas = "studentas_operator_output_test.txt";
