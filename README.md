@@ -1,8 +1,58 @@
-# Studentų rezultatų apdorojimo programa – v1.1
+# Studentų rezultatų apdorojimo programa – v1.2
 
 ## Projekto aprašymas
 
 Programa skirta studentų namų darbų ir egzamino rezultatams įvesti, saugoti, apskaičiuoti galutinį įvertinimą bei suskirstyti studentus į dvi grupes.
+
+## v1.2 – Rule of Three ir įvesties / išvesties operatoriai
+
+`Studentas` saugo `std::string` ir `std::vector<int>` narius, todėl šių narių atmintį valdo standartinės bibliotekos RAII tipai. Klasėje aiškiai realizuota Rule of Three sąsaja:
+
+| Metodas | Realizacija | Paskirtis |
+|---|---|---|
+| Destruktorius | `~Studentas()` | Užbaigia objekto gyvavimo laiką; `string` ir `vector` destruktoriai atlaisvina savo resursus. |
+| Kopijavimo konstruktorius | `Studentas(const Studentas&)` | Nukopijuoja vardą, pavardę, pažymių vektorių ir egzamino būseną. Vektorius kopijuojamas atskirai, todėl objektai nesidalija jo atmintimi. |
+| Kopijavimo priskyrimas | `Studentas& operator=(const Studentas&)` | Naudoja copy-and-swap: pirma sukuria kopiją, tada sukeičia laukus. Tai saugu priskiriant objektą jam pačiam ir palieka seną objektą nepakeistą, jei kopijavimas nepavyksta. |
+
+Papildomai palikti numatytieji perkėlimo konstruktorius ir priskyrimo operatorius, kad objektus būtų galima efektyviai perkelti tarp `std::vector` ir `std::list` konteinerių.
+
+### Srautų operatoriai
+
+| Operatorius | Elgsena | Naudojimas programoje |
+|---|---|---|
+| `std::istream& operator>>(std::istream&, Studentas&)` | Nuskaito vieną visą eilutę: vardas, pavardė, ND pažymiai, paskutinis skaičius – egzaminas. Netaisyklinga eilutė nustato `failbit` ir nekeičia ankstesnio objekto. | Naudojamas skaitant studentų duomenų failą. |
+| `std::ostream& operator<<(std::ostream&, const Studentas&)` | Išveda tą patį vienos eilutės formatą; naujos eilutės simbolį prideda kviečiantysis. | Įvestas studentas parodomas ekrane; operatorius tinka ir `std::ofstream` failų srautams. |
+
+Įrašo formatas suderinamas su esamais duomenų failais, kuriuose paskutinis pažymys yra egzaminas, o prieš jį esantys pažymiai – ND:
+
+```text
+Vardas Pavarde 8 9 10
+```
+
+Čia `8` ir `9` yra ND pažymiai, o `10` – egzamino pažymys. Failo antraštę prieš įrašų ciklą praleidžia failų skaitymo funkcija.
+
+### Įvesties ir išvesties būdai
+
+| Būdas | Kaip veikia v1.2 programoje |
+|---|---|
+| Rankinė įvestis | Meniu pasirinkus studentų įvedimą, programa paprašo vardo, pavardės, ND ir egzamino pažymio. Duomenys nustatomi per `setVardas`, `setPavarde`, `pridetiNdPazymi` ir `setEgzaminas`; pažymiai validuojami kaip ir ankstesnėje versijoje. |
+| Automatinė įvestis | Rankinio įvedimo meniu galima pasirinkti atsitiktinių pažymių generavimą; `generuotiPazymius` sukuria ND ir egzamino pažymį. |
+| Įvestis iš failo | Failo skaitytuvas kiekvieną duomenų eilutę perduoda `operator>>` operatoriui. Pirmoji failo antraštės eilutė praleidžiama. |
+| Išvestis į ekraną | Po rankinio įvedimo įrašo eilutė parodoma naudojant `std::cout << studentas`. |
+| Išvestis į failą | `operator<<` priima bendrą `std::ostream`, todėl tinka ir `std::ofstream`. Testas patikrina įrašymą į failą bei nuskaitymą atgal. Programos rezultatų failai ir toliau rašomi esamu lentelės formatu. |
+
+Srautų operatorių pavyzdžiai:
+
+```cpp
+Studentas studentas;
+std::cin >> studentas;                 // viena studento eilutė iš ekrano
+std::cout << studentas << '\n';        // ta pati eilutė į ekraną
+
+std::ofstream failas("studentas.txt");
+failas << studentas << '\n';           // ta pati eilutė į failą
+```
+
+Automatiniai `studentas_tests` testai tikrina numatytąją objekto būseną, srauto konstruktorių, `>>` ir `<<`, įrašymą į failą, Rule of Three kopijavimą, savęs priskyrimą, pakartotinį pažymių generavimą bei kopijavimą ir perkėlimą per `vector` ir `list`.
 
 ## v1.1 pakeitimai
 
@@ -40,9 +90,9 @@ Neapdoroti rezultatai: [O1 CSV](docs/studentas_comparison_O1.csv), [O2 CSV](docs
 ### Kompiliavimas ir bandymų paleidimas
 
 ```powershell
-cmake -S . -B build-v11
-cmake --build build-v11 --config Release
-ctest --test-dir build-v11 -C Release --output-on-failure
+cmake -S . -B build-v12
+cmake --build build-v12 --config Release
+ctest --test-dir build-v12 -C Release --output-on-failure
 ```
 
 Benchmarkų vykdomieji failai yra `studentas_benchmark_O1`, `studentas_benchmark_O2` ir `studentas_benchmark_O3`. Kiekvienas priima pasirenkamą CSV kelio argumentą; be jo sukuria atitinkamo optimizavimo lygio CSV dabartiniame kataloge.
@@ -85,6 +135,10 @@ Našumo testai atlikti naudojant šią techninę įrangą:
 | Diskas | SK hynix SC300 M.2 2280 |
 | Disko talpa | 256 GB |
 | Disko tipas | SSD |
+
+| Procesorius | Operatyvioji atmintis | Diskas |
+|---|---|---|
+| <img src="docs/CPU.png" alt="Procesoriaus informacijos ekrano nuotrauka" width="300"> | <img src="docs/RAM.png" alt="Atminties informacijos ekrano nuotrauka" width="300"> | <img src="docs/SSD.png" alt="Disko informacijos ekrano nuotrauka" width="300"> |
 
 ## Studentų skirstymo strategijos
 
