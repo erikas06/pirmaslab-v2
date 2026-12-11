@@ -1,7 +1,7 @@
 
 cmake_minimum_required(VERSION 3.16)
 
-project(pirmaslab VERSION 1.2 LANGUAGES CXX)
+project(pirmaslab VERSION 1.5 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -10,12 +10,14 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(programa
     main.cpp
     studentas.cpp
+    zmogus.cpp
     failai.cpp
 )
 
 set(BENCHMARK_SOURCES
     benchmarks/studentas_comparison.cpp
     studentas.cpp
+    zmogus.cpp
 )
 
 foreach(OPT_LEVEL IN ITEMS 1 2 3)
@@ -50,6 +52,7 @@ if(BUILD_TESTING)
     add_executable(studentas_tests
         tests/studentas_tests.cpp
         studentas.cpp
+        zmogus.cpp
     )
     target_include_directories(studentas_tests PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
