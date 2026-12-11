@@ -87,6 +87,7 @@ void vykdytiPrograma(Konteineris& studentai) {
                 }
 
                 studentai.push_back(studentas);
+                cout << "Studento irasas: " << studentai.back() << endl;
                 cout << "Studento objekto adresas atmintyje: "
                      << static_cast<const void*>(&studentai.back()) << endl;
 

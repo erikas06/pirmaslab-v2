@@ -166,9 +166,8 @@ namespace {
 
         while (getline(failas, eilute)) {
             stringstream ss(eilute);
-            Studentas studentas(ss);
-
-            if (studentas.turiEgzaminoPazymi()) {
+            Studentas studentas;
+            if (ss >> studentas) {
                 studentai.push_back(move(studentas));
             }
         }
