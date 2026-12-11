@@ -6,19 +6,18 @@
 #include <utility>
 
 Studentas::Studentas()
-    : vardas_(),
-      pavarde_(),
-      nd_(),
+    : Žmogus(), nd_(),
       egzaminas_(0),
       turiEgzamina_(false) {}
 
 Studentas::Studentas(std::istream& srautas)
-    : vardas_(),
-      pavarde_(),
-      nd_(),
+    : Žmogus(), nd_(),
       egzaminas_(0),
       turiEgzamina_(false) {
-    srautas >> vardas_ >> pavarde_;
+    std::string vardas, pavarde;
+    srautas >> vardas >> pavarde;
+    setVardas(std::move(vardas));
+    setPavarde(std::move(pavarde));
 
     int pazymys;
     while (srautas >> pazymys)
@@ -34,9 +33,7 @@ Studentas::Studentas(std::istream& srautas)
 Studentas::~Studentas() = default;
 
 Studentas::Studentas(const Studentas& kitas)
-    : vardas_(kitas.vardas_),
-      pavarde_(kitas.pavarde_),
-      nd_(kitas.nd_),
+    : Žmogus(kitas), nd_(kitas.nd_),
       egzaminas_(kitas.egzaminas_),
       turiEgzamina_(kitas.turiEgzamina_) {}
 
@@ -49,8 +46,7 @@ Studentas& Studentas::operator=(const Studentas& kitas) {
 }
 
 void Studentas::sukeistiDuomenis(Studentas& kitas) noexcept {
-    vardas_.swap(kitas.vardas_);
-    pavarde_.swap(kitas.pavarde_);
+    sukeistiBendrusDuomenis(kitas);
     nd_.swap(kitas.nd_);
     std::swap(egzaminas_, kitas.egzaminas_);
     std::swap(turiEgzamina_, kitas.turiEgzamina_);
@@ -73,22 +69,20 @@ std::istream& operator>>(std::istream& srautas, Studentas& studentas) {
 }
 
 std::ostream& operator<<(std::ostream& srautas, const Studentas& studentas) {
-    srautas << studentas.vardas_ << ' ' << studentas.pavarde_;
-    for (int pazymys : studentas.nd_)
-        srautas << ' ' << pazymys;
-    if (studentas.turiEgzamina_)
-        srautas << ' ' << studentas.egzaminas_;
+    studentas.isvesti(srautas);
     return srautas;
 }
 
-const std::string& Studentas::getVardas() const { return vardas_; }
-const std::string& Studentas::getPavarde() const { return pavarde_; }
+void Studentas::isvesti(std::ostream& srautas) const {
+    srautas << getVardas() << ' ' << getPavarde();
+    for (int pazymys : nd_) srautas << ' ' << pazymys;
+    if (turiEgzamina_) srautas << ' ' << egzaminas_;
+}
+
 const std::vector<int>& Studentas::getNd() const { return nd_; }
 int Studentas::getEgzaminas() const { return egzaminas_; }
 bool Studentas::turiEgzaminoPazymi() const { return turiEgzamina_; }
 
-void Studentas::setVardas(const std::string& vardas) { vardas_ = vardas; }
-void Studentas::setPavarde(const std::string& pavarde) { pavarde_ = pavarde; }
 void Studentas::pridetiNdPazymi(int pazymys) { nd_.push_back(pazymys); }
 void Studentas::setNd(std::vector<int> nd) { nd_ = std::move(nd); }
 void Studentas::setEgzaminas(int egzaminas) {

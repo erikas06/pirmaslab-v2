@@ -4,11 +4,10 @@
 #include <string>
 #include <vector>
 #include <iosfwd>
+#include "zmogus.h"
 
-class Studentas {
+class Studentas : public Žmogus {
 private:
-    std::string vardas_;
-    std::string pavarde_;
     std::vector<int> nd_;
     int egzaminas_;
     bool turiEgzamina_;
@@ -16,7 +15,7 @@ private:
 public:
     Studentas();
     explicit Studentas(std::istream& srautas);
-    ~Studentas();
+    ~Studentas() override;
 
     Studentas(const Studentas& kitas);
     Studentas(Studentas&&) noexcept = default;
@@ -26,14 +25,12 @@ public:
     friend std::istream& operator>>(std::istream& srautas, Studentas& studentas);
     friend std::ostream& operator<<(std::ostream& srautas, const Studentas& studentas);
 
-    const std::string& getVardas() const;
-    const std::string& getPavarde() const;
+    void isvesti(std::ostream& srautas) const override;
+
     const std::vector<int>& getNd() const;
     int getEgzaminas() const;
     bool turiEgzaminoPazymi() const;
 
-    void setVardas(const std::string& vardas);
-    void setPavarde(const std::string& pavarde);
     void pridetiNdPazymi(int pazymys);
     void setNd(std::vector<int> nd);
     void setEgzaminas(int egzaminas);
