@@ -16,6 +16,7 @@ list_*_maziaukieti.txt
 # CMake build katalogas
 /build/
 /build-v11/
+/build-v12/
 
 # Benchmark rezultatai
 benchmark_strategijos.csv

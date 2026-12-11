@@ -1,5 +1,13 @@
 # Pakeitimų istorija
 
+## v1.2 — 2026-12-11
+
+- Realizuotas Rule of Three: kopijavimo konstruktorius, kopijavimo priskyrimas naudojant copy-and-swap ir destruktorius.
+- Perdengti `std::istream` įvesties ir `std::ostream` išvesties operatoriai studento įrašui.
+- Failų skaitymas ir konsolės įrašų parodymas naudoja srautų operatorius; esamas rezultatų lentelės formatas išlaikytas.
+- Pridėti Rule of Three, netaisyklingos įvesties, srautų ir failo įrašymo testai.
+- README papildytas metodų lentelėmis, įvesties / išvesties paaiškinimais, naudojimo pavyzdžiais ir techninės įrangos ekrano nuotraukomis.
+
 ## v1.1 — 2026-12-11
 
 - `Studentas` pakeistas iš `struct` į klasę su privačiais duomenų laukais.
