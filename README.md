@@ -1,8 +1,25 @@
-# Studentų rezultatų apdorojimo programa – v1.2
+# Studentų rezultatų apdorojimo programa – v1.5
 
 ## Projekto aprašymas
 
 Programa skirta studentų namų darbų ir egzamino rezultatams įvesti, saugoti, apskaičiuoti galutinį įvertinimą bei suskirstyti studentus į dvi grupes.
+
+## v1.5 – abstrakti bazinė klasė „Žmogus“
+
+`Studentas` dabar yra išvestinė klasė (`class Studentas : public Žmogus`). Bazinė `Žmogus` klasė saugo bendrus laukus `vardas_` ir `pavarde_`, o `Studentas` saugo ND ir egzamino pažymius. Abiejų klasių duomenų laukai yra `private`; išvestinė klasė bendrus duomenis pasiekia per `const` getterius ir setterius.
+
+| Klasė / metodas | Paskirtis |
+|---|---|
+| `Žmogus` | Abstrakti bazinė klasė, turinti bendrus vardo ir pavardės laukus, getterius, setterius ir virtualų destruktorių. |
+| `virtual void isvesti(std::ostream&) const = 0` | Grynas virtualus metodas. Dėl jo `Žmogus` yra abstrakti klasė ir negalima sukurti `Žmogus` objekto. |
+| `Studentas : public Žmogus` | Konkreti išvestinė klasė, papildanti bazę pažymiais ir įgyvendinanti `isvesti`. |
+| `operator<<(std::ostream&, const Žmogus&)` | Išveda išvestinės klasės duomenis per virtualų iškvietimą; tinka polimorfinei `Žmogus` nuorodai. |
+
+Abstraktumas patikrinamas kompiliavimo metu testuose: `static_assert(std::is_abstract_v<Žmogus>)`. Tiesioginis kūrimas `Žmogus asmuo;` taip pat nesikompiliuotų, nes klasė neturi grynojo virtualaus metodo realizacijos. Testas perduoda `Studentas` kaip `const Žmogus&` ir patikrina, kad išvedamas tas pats v1.2 įrašo formatas.
+
+Paveldėjimas nepakeičia v1.2 veikimo logikos: rankinis ir automatinis duomenų įvedimas, failų skaitymas, grupavimas, rikiavimas, rezultatų išvedimas bei `Studentas` srautų operatoriai išlieka. Failo įrašo formatas ir toliau yra `Vardas Pavarde ND... Egzaminas`.
+
+`Studentas` išlaiko v1.2 Rule of Three: kopijavimo konstruktorius nukopijuoja ir bazinę dalį, ir pažymius; kopijavimo priskyrimas saugiai sukeičia bendrus bei studento duomenis; virtualus destruktorius apibrėžtas `.cpp` faile. Perkėlimo konstruktorius ir priskyrimas lieka numatytieji.
 
 ## v1.2 – Rule of Three ir įvesties / išvesties operatoriai
 
