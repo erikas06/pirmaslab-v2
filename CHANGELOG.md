@@ -1,5 +1,13 @@
 # Pakeitimų istorija
 
+## v1.5 — 2026-12-11
+
+- Pridėta abstrakti bazinė klasė `Žmogus`, kuri saugo vardą ir pavardę bei apibrėžia grynai virtualų išvedimo metodą.
+- `Studentas` išvestas iš `Žmogus`; jo kopijavimo konstruktorius ir copy-and-swap priskyrimas apima bazinės klasės duomenis.
+- Pridėtas polimorfinis išvedimas per `const Žmogus&`; išsaugotas v1.2 įrašo formatas ir programos funkcionalumas.
+- Testai kompiliavimo metu tikrina abstraktumą ir vykdymo metu – polimorfinį išvedimą bei esamą Rule of Three elgesį.
+- README aprašyta hierarchija ir abstraktumo patikra.
+
 ## v1.2 — 2026-12-11
 
 - Realizuotas Rule of Three: kopijavimo konstruktorius, kopijavimo priskyrimas naudojant copy-and-swap ir destruktorius.

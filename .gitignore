@@ -17,6 +17,7 @@ list_*_maziaukieti.txt
 /build/
 /build-v11/
 /build-v12/
+/build-v15/
 
 # Benchmark rezultatai
 benchmark_strategijos.csv
