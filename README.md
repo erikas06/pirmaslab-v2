@@ -15,6 +15,15 @@ Programa skirta studentų namų darbų ir egzamino rezultatams įvesti, saugoti,
 | `Studentas : public Žmogus` | Konkreti išvestinė klasė, papildanti bazę pažymiais ir įgyvendinanti `isvesti`. |
 | `operator<<(std::ostream&, const Žmogus&)` | Išveda išvestinės klasės duomenis per virtualų iškvietimą; tinka polimorfinei `Žmogus` nuorodai. |
 
+Klasės ryšys:
+
+```text
+          Žmogus (abstrakti)
+                  ▲
+                  │ paveldi
+              Studentas
+```
+
 Abstraktumas patikrinamas kompiliavimo metu testuose: `static_assert(std::is_abstract_v<Žmogus>)`. Tiesioginis kūrimas `Žmogus asmuo;` taip pat nesikompiliuotų, nes klasė neturi grynojo virtualaus metodo realizacijos. Testas perduoda `Studentas` kaip `const Žmogus&` ir patikrina, kad išvedamas tas pats v1.2 įrašo formatas.
 
 Paveldėjimas nepakeičia v1.2 veikimo logikos: rankinis ir automatinis duomenų įvedimas, failų skaitymas, grupavimas, rikiavimas, rezultatų išvedimas bei `Studentas` srautų operatoriai išlieka. Failo įrašo formatas ir toliau yra `Vardas Pavarde ND... Egzaminas`.
