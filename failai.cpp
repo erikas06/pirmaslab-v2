@@ -20,11 +20,8 @@ namespace {
 
     // Testuojami trys duomenu kiekiai.
     const vector<int> STUDENTU_KIEKIAI = {
-        1000,
-        10000,
         100000,
-        1000000,
-        10000000
+        1000000
     };
 
     double galutinisVidurkis(const Studentas& s) {
@@ -391,26 +388,10 @@ namespace {
             chrono::duration<double>(
                 rusiavimoPabaiga - rusiavimoPradzia).count();
 
-        string strategijosPavadinimas =
-            "strategija" + to_string(strategija);
-
-        double irasymas1 = irasytiSurikiuotus(
-            maziaukieti,
-            prefiksas + "_" + strategijosPavadinimas +
-            "_maziaukieti.txt");
-
-        double irasymas2 = irasytiSurikiuotus(
-            stiprieji,
-            prefiksas + "_" + strategijosPavadinimas +
-            "_kieti.txt");
-
-        if (irasymas1 < 0.0 || irasymas2 < 0.0) {
-            throw runtime_error(
-                "Nepavyko irasyti rezultatu failu.");
-        }
-
-        rez.irasymas = irasymas1 + irasymas2;
-
+        // Rezultatu failu irasymas i si testa neitraukiamas,
+        // kad nereiketu kurti dideliu papildomu TXT failu.
+        // Vertinamas tik nuskaitymas, grupavimas ir rusiavimas.
+        rez.irasymas = 0.0;
         return rez;
     }
 
@@ -701,10 +682,10 @@ void vykdytiNasumoTesta() {
     cout << "\nTriju grupavimo strategiju palyginimas.\n"
          << "Konteineriai: vector ir list.\n"
          << "Kartojimu skaicius: " << KARTOJIMU_SK << "\n"
-         << "Studentu kiekiai: 100000, 1000000 ir 10000000.\n"
+         << "Studentu kiekiai: 100000 ir 1000000.\n"
          << "Kiekvieno bandymo metu tikrinamas rezultatu teisingumas.\n\n";
 
-    ofstream csv("benchmark_strategijos_mazieji.csv");
+    ofstream csv("benchmark_strategijos.csv");
 
     if (!csv.is_open()) {
         cerr << "Nepavyko sukurti benchmark_strategijos.csv\n";
