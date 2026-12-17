@@ -22,3 +22,6 @@ benchmark_strategijos_ankstesni.csv
 
 # Tarpiniai benchmark rezultatai
 /benchmark_strategijos_*.csv
+
+# Visi CMake kompiliavimo katalogai
+/build-*/
