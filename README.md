@@ -1,52 +1,51 @@
-# Studentų rezultatų apdorojimo programa – v1.2t
+# Studentų rezultatų apdorojimo programa – v1.5t
 
 ## Projekto aprašymas
 
 Programa skirta studentų namų darbų ir egzamino rezultatams įvesti arba nuskaityti, galutiniam balui apskaičiuoti, studentams suskirstyti į grupes ir rezultatams surikiuoti.
 
-v1.2t versijoje tęsiama v1.1 klasės realizacija. Studentas turi Rule of Three metodus: kopijavimo konstruktorių, kopijavimo priskyrimo operatorių ir destruktorių. Taip pat perkrauti >> ir << srauto operatoriai, kad studento duomenis būtų galima nuskaityti ir išvesti C++ srautais.
+v1.5t versijoje `Studentas` išvedamas iš abstrakčios `Zmogus` bazinės klasės. Studentas išlaiko v1.2t kopijavimo metodus, įvesties / išvesties operatorius ir pažymių apdorojimo logiką.
 
 ## Projekto failai
 
-- main.cpp – programos meniu, duomenų įvedimas ir galutinio balo skaičiavimas.
-- studentas.h ir studentas.cpp – Studentas klasė, jos konstruktoriai, kopijavimo ir perkėlimo operacijos, getteriai bei setteriai.
-- failai.h ir failai.cpp – failų skaitymas, generavimas, studentų skirstymas ir našumo bandymai.
-- CMakeLists.txt – projekto konfigūravimas ir struct/class kompiliavimo parinktis.
+- `main.cpp` – programos meniu, duomenų įvedimas ir galutinio balo skaičiavimas.
+- `studentas.h` ir `studentas.cpp` – `Studentas` klasė, jos konstruktoriai, kopijavimo / perkėlimo operacijos, srauto operatoriai ir pažymių metodai.
+- `zmogus.h` ir `zmogus.cpp` – abstrakti bazinė `Zmogus` klasė su bendrais žmogaus duomenimis ir virtualiu spausdinimo metodu.
+- `failai.h` ir `failai.cpp` – failų skaitymas, generavimas, studentų skirstymas ir našumo bandymai.
+- `CMakeLists.txt` – projekto konfigūravimas.
 
-## Pagrindiniai v1.2 pakeitimai
+## Paveldėjimas ir abstrakti klasė
 
-- struct Studentas pakeistas į class Studentas.
-- Duomenų nariai yra private dalyje.
-- Įgyvendinti numatytasis, std::istream, reikšmių, kopijavimo ir perkėlimo konstruktoriai.
-- Įgyvendinti kopijavimo ir perkėlimo priskyrimo operatoriai bei destruktorius.
-- Pridėti getteriai ir setteriai.
-- Pridėtas kompiliavimo pasirinkimas, leidžiantis tą pačią Studentas realizaciją kompiliuoti kaip struct arba class.
-- Pridėti operator>> ir operator<<; failo skaitymas ir ekrano išvestis naudoja šiuos operatorius.
-- Meniu punktas 5 parodo kopijavimo konstruktorių, kopijavimo priskyrimą, nuskaitymą iš srauto bei įrašymą į ekraną ir failą.
+- `Zmogus` turi vardą, pavardę ir grynai virtualų `spausdinti` metodą.
+- `Studentas` viešai išvestas iš `Zmogus` ir realizuoja `spausdinti`.
+- Kadangi `spausdinti` neturi realizacijos bazinėje klasėje, `Zmogus` yra abstrakti ir tiesioginio objekto sukurti negalima.
+- Meniu punkte 5 metodas iškviečiamas per `const Zmogus&` nuorodą į `Studentas` objektą. Tai parodo virtualų iškvietimą.
+
+Pavyzdys, kurį kompiliatorius atmeta:
+
+```cpp
+Zmogus zmogus; // Negalima sukurti abstrakčios klasės objekto.
+```
 
 ## Kopijavimo ir srauto metodai
 
 | Metodas | Paskirtis | Kaip parodomas programoje |
 |---|---|---|
-| Kopijavimo konstruktorius | Sukuria naują studentą, nukopijuodamas kito objekto duomenis. | Meniu 5: `Studentas kopija(pradinis)`. |
-| Kopijavimo priskyrimas | Nukopijuoja kito objekto duomenis jau sukurtam objektui. | Meniu 5: `priskirtas = pradinis`. |
-| Destruktorius | Objekto veikimo srities pabaigoje užbaigia jo gyvavimo laiką; `string` ir `vector` atmintį atlaisvina patys. | Meniu 5 objektai sunaikinami automatiškai, kai baigiasi veiksmo blokas. |
-| `operator>>` | Skaito eilutę `vardas pavardė pažymiai... egzaminas`; paskutinis skaičius yra egzamino pažymys. | Naudojamas skaitant studentų failą ir meniu 5 `istringstream` pavyzdyje. |
-| `operator<<` | Įrašo studentą ta pačia tarpais atskirta eilutės forma. | Naudojamas ekrane rodomam studentui ir demonstraciniam failui. |
-
-Operatoriai naudojami ir įprastame programos darbe: `operator>>` skaito studentus iš failo, o `operator<<` rodo rankiniu būdu įvestą studentą ekrane. Formatas išsaugo esamą tekstinių studentų failų struktūrą.
+| Kopijavimo konstruktorius | Sukuria naują studentą, nukopijuodamas kito objekto duomenis. | Meniu 5 su `Studentas kopija(pradinis)`. |
+| Kopijavimo priskyrimas | Nukopijuoja kito objekto duomenis jau sukurtam objektui. | Meniu 5 su `priskirtas = pradinis`. |
+| Destruktorius | Užbaigia objekto gyvavimo laiką; `string` ir `vector` narius sutvarko jų destruktoriai. | Studentų objektai sunaikinami automatiškai pasibaigus jų veikimo sričiai. |
+| `operator>>` | Skaito eilutę `vardas pavardė pažymiai... egzaminas`; paskutinis skaičius laikomas egzamino pažymiu. | Skaitant studentų failą ir meniu 5 srauto demonstracijoje. |
+| `operator<<` | Įrašo studentą ta pačia tarpais atskirta eilutės forma. | Studentui parodyti ekrane ir demonstraciniame faile. |
 
 ### Duomenų įvestis ir išvestis
 
-| Veiksmas | Kur duomenys ateina / keliauja | Programos vieta |
+| Veiksmas | Kaip vyksta | Programos vieta |
 |---|---|---|
-| Rankinė įvestis | Vartotojas suveda vardą, pavardę, namų darbų pažymius ir egzaminą klaviatūra. | `main.cpp`, pagrindinio darbo režimo meniu. |
-| Automatinė įvestis | Programa sugeneruoja pažymius arba studentų duomenų failą. | `generuotiPazymius` ir failo generavimo meniu punktas. |
-| Įvestis iš failo | Studentų eilutės nuskaitomos per `operator>>`. | `failai.cpp`, studentų failo skaitymo funkcija. |
+| Rankinė įvestis | Vartotojas suveda vardą, pavardę, namų darbų pažymius ir egzaminą. | Pagrindinio darbo režimo meniu. |
+| Automatinė įvestis | Programa sugeneruoja pažymius arba studentų duomenų failą. | Pažymių ir failo generavimo funkcijos. |
+| Įvestis iš failo | Studentų eilutės nuskaitomos per `operator>>`. | `failai.cpp`. |
 | Išvestis į ekraną | Studentas rodomas per `operator<<`; rezultatai pateikiami meniu. | `main.cpp`. |
-| Išvestis į failą | Grupavimo rezultatai įrašomi į rezultatų failus; meniu 5 įrašo operatoriaus pavyzdį. | `failai.cpp` ir `main.cpp`. |
-
-Meniu punktas 5 leidžia pamatyti kopijavimo metodų ir srauto operatorių veikimą. Pagrindinis darbo procesas ir studentų skirstymo funkcijos išlieka tokie patys kaip v1.1.
+| Išvestis į failą | Grupavimo rezultatai įrašomi į rezultatų failus; meniu 5 išsaugo operatoriaus pavyzdį. | `failai.cpp` ir `main.cpp`. |
 
 ## Reikalavimai
 
@@ -104,6 +103,8 @@ Našumo testą paleiskite meniu pasirinkę 3. PowerShell galima perduoti pasirin
 Kiekvieno testo sukurtą benchmark_strategijos.csv išsaugokite atitinkamai kaip benchmark_O1.csv, benchmark_O2.csv arba benchmark_O3.csv.
 
 ## Našumo testavimo metodika
+
+Žemiau pateiktos veikimo laiko ir dydžio lentelės yra v1.1t bandymų rezultatai, išsaugoti kaip ankstesnės versijos atskaitos taškas. v1.5t pakeitimai prideda paveldėjimo sluoksnį; atskiras naujas v1.5 našumo matavimas čia nepateikiamas.
 
 Automatinis bandymas naudoja 100 000 ir 1 000 000 studentų rinkinius. Kiekvienas bandymas pakartojamas penkis kartus, naudojami tie patys deterministiškai sugeneruoti duomenys.
 

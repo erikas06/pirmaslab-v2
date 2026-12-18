@@ -199,6 +199,11 @@ void vykdytiPrograma(Konteineris& studentai) {
             Studentas priskirtas;
             priskirtas = pradinis;
 
+            const Zmogus& zmogus = pradinis;
+            cout << "Isvestines klases metodas per bazine klase: ";
+            zmogus.spausdinti(cout);
+            cout << endl;
+
             cout << "Kopijavimo konstruktorius: " << kopija << endl;
             cout << "Kopijavimo priskyrimas: " << priskirtas << endl;
 

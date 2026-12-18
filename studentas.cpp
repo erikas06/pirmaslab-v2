@@ -15,6 +15,16 @@ void Studentas::generuotiPazymius(int kiekis) {
     egzaminas_ = dist(gen);
 }
 
+void Studentas::spausdinti(std::ostream& os) const {
+    os << vardas() << ' ' << pavarde();
+
+    for (int pazymys : pazymiai()) {
+        os << ' ' << pazymys;
+    }
+
+    os << ' ' << egzaminas();
+}
+
 // Studento duomenų skaitymas iš srauto
 std::istream& Studentas::readStudent(std::istream& is) {
     return is >> *this;
@@ -59,12 +69,6 @@ std::istream& operator>>(std::istream& is, Studentas& studentas) {
 }
 
 std::ostream& operator<<(std::ostream& os, const Studentas& studentas) {
-    os << studentas.vardas() << ' ' << studentas.pavarde();
-
-    for (int pazymys : studentas.pazymiai()) {
-        os << ' ' << pazymys;
-    }
-
-    os << ' ' << studentas.egzaminas();
+    studentas.spausdinti(os);
     return os;
 }

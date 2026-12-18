@@ -5,21 +5,20 @@
 #include <vector>
 #include <iostream>
 #include <utility>
+#include "zmogus.h"
 
 #ifdef STUDENTAS_AS_STRUCT
-struct Studentas {
+struct Studentas : public Zmogus {
 #else
-class Studentas {
+class Studentas : public Zmogus {
 #endif
 private:
-    std::string vardas_;
-    std::string pavarde_;
     std::vector<int> nd_;
     int egzaminas_;
 
 public:
     // Konstruktoriai
-    Studentas() : egzaminas_(0) {}
+    Studentas() : Zmogus(), egzaminas_(0) {}
 
     Studentas(std::istream& is) : egzaminas_(0) {
         readStudent(is);
@@ -27,19 +26,17 @@ public:
 
     Studentas(const std::string& v, const std::string& p,
               const std::vector<int>& paz, int e)
-        : vardas_(v), pavarde_(p), nd_(paz), egzaminas_(e) {}
+        : Zmogus(v, p), nd_(paz), egzaminas_(e) {}
 
     // Kopijavimo konstruktorius
     Studentas(const Studentas& kitas)
-        : vardas_(kitas.vardas_),
-          pavarde_(kitas.pavarde_),
+        : Zmogus(kitas),
           nd_(kitas.nd_),
           egzaminas_(kitas.egzaminas_) {}
 
     // Perkėlimo konstruktorius
     Studentas(Studentas&& kitas) noexcept
-        : vardas_(std::move(kitas.vardas_)),
-          pavarde_(std::move(kitas.pavarde_)),
+        : Zmogus(std::move(kitas)),
           nd_(std::move(kitas.nd_)),
           egzaminas_(kitas.egzaminas_) {
         kitas.egzaminas_ = 0;
@@ -48,8 +45,7 @@ public:
     // Kopijavimo priskyrimo operatorius
     Studentas& operator=(const Studentas& kitas) {
         if (this != &kitas) {
-            vardas_ = kitas.vardas_;
-            pavarde_ = kitas.pavarde_;
+            Zmogus::operator=(kitas);
             nd_ = kitas.nd_;
             egzaminas_ = kitas.egzaminas_;
         }
@@ -59,8 +55,7 @@ public:
     // Perkėlimo priskyrimo operatorius
     Studentas& operator=(Studentas&& kitas) noexcept {
         if (this != &kitas) {
-            vardas_ = std::move(kitas.vardas_);
-            pavarde_ = std::move(kitas.pavarde_);
+            Zmogus::operator=(std::move(kitas));
             nd_ = std::move(kitas.nd_);
             egzaminas_ = kitas.egzaminas_;
 
@@ -73,16 +68,14 @@ public:
     ~Studentas() = default;
 
     // Getteriai
-    inline std::string vardas() const { return vardas_; }
-    inline std::string pavarde() const { return pavarde_; }
     inline const std::vector<int>& pazymiai() const { return nd_; }
     inline int egzaminas() const { return egzaminas_; }
 
     // Setteriai
-    void setVardas(const std::string& v) { vardas_ = v; }
-    void setPavarde(const std::string& p) { pavarde_ = p; }
     void setPazymiai(const std::vector<int>& paz) { nd_ = paz; }
     void setEgzaminas(int e) { egzaminas_ = e; }
+
+    void spausdinti(std::ostream& os) const override;
 
     // Pažymių generavimas
     void generuotiPazymius(int kiekis);
