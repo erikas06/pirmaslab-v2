@@ -1,3 +1,8 @@
+/**
+ * @file studentas.h
+ * @brief Studento pažymių klasės aprašas.
+ */
+
 #ifndef STUDENTAS_H
 #define STUDENTAS_H
 
@@ -7,6 +12,11 @@
 #include <utility>
 #include "zmogus.h"
 
+/**
+ * @brief Studentas išsaugo namų darbų ir egzamino pažymius.
+ *
+ * Klasė paveldima iš Zmogus ir palaiko kopijavimą bei srauto operatorius.
+ */
 #ifdef STUDENTAS_AS_STRUCT
 struct Studentas : public Zmogus {
 #else
@@ -18,12 +28,14 @@ private:
 
 public:
     // Konstruktoriai
+    /** Sukuria tuščią studentą su nuliniu egzamino pažymiu. */
     Studentas() : Zmogus(), egzaminas_(0) {}
 
     Studentas(std::istream& is) : egzaminas_(0) {
         readStudent(is);
     }
 
+    /** Sukuria studentą iš vardo, pavardės, namų darbų ir egzamino pažymių. */
     Studentas(const std::string& v, const std::string& p,
               const std::vector<int>& paz, int e)
         : Zmogus(v, p), nd_(paz), egzaminas_(e) {}

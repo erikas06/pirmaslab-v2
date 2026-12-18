@@ -26,3 +26,18 @@ benchmark_strategijos_ankstesni.csv
 
 # Visi CMake kompiliavimo katalogai
 /build-*/
+
+# CMake / kompiliatoriaus generuojami failai
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*.o
+*.obj
+*.a
+*.lib
+
+# IDE failai
+.vs/
+.idea/
+*.suo
+*.user

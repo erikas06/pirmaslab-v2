@@ -1,7 +1,7 @@
 
 cmake_minimum_required(VERSION 3.16)
 
-project(pirmaslab VERSION 1.5 LANGUAGES CXX)
+project(pirmaslab VERSION 2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -13,15 +13,27 @@ if(STUDENTAS_AS_STRUCT)
     add_compile_definitions(STUDENTAS_AS_STRUCT)
 endif()
 
-add_executable(programa
-    main.cpp
+add_library(studentas
     studentas.cpp
     zmogus.cpp
+)
+
+target_include_directories(studentas PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(programa
+    main.cpp
     failai.cpp
 )
+
+target_link_libraries(programa PRIVATE studentas)
 
 if(MSVC)
     target_compile_options(programa PRIVATE /W4)
 else()
     target_compile_options(programa PRIVATE -Wall -Wextra)
 endif()
+
+enable_testing()
+add_executable(studentas_testai tests/studentas_testai.cpp)
+target_link_libraries(studentas_testai PRIVATE studentas)
+add_test(NAME studentas_testai COMMAND studentas_testai)

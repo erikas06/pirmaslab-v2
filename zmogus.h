@@ -1,9 +1,19 @@
+/**
+ * @file zmogus.h
+ * @brief Abstrakčios žmogaus bazinės klasės aprašas.
+ */
+
 #ifndef ZMOGUS_H
 #define ZMOGUS_H
 
 #include <ostream>
 #include <string>
 
+/**
+ * @brief Bendra žmogaus informacija.
+ *
+ * Klasė abstrakti, nes išvestinė klasė turi aprašyti spausdinimą.
+ */
 class Zmogus {
 protected:
     std::string vardas_;
@@ -24,6 +34,7 @@ public:
     void setVardas(const std::string& vardas) { vardas_ = vardas; }
     void setPavarde(const std::string& pavarde) { pavarde_ = pavarde; }
 
+    /** Išveda objekto informaciją į nurodytą srautą. */
     virtual void spausdinti(std::ostream& os) const = 0;
 };
 

@@ -1,10 +1,48 @@
-# Studentų rezultatų apdorojimo programa – v1.5t
+# Studentų rezultatų apdorojimo programa – v2.0t
 
 ## Projekto aprašymas
 
 Programa skirta studentų namų darbų ir egzamino rezultatams įvesti arba nuskaityti, galutiniam balui apskaičiuoti, studentams suskirstyti į grupes ir rezultatams surikiuoti.
 
 v1.5t versijoje `Studentas` išvedamas iš abstrakčios `Zmogus` bazinės klasės. Studentas išlaiko v1.2t kopijavimo metodus, įvesties / išvesties operatorius ir pažymių apdorojimo logiką.
+
+
+## Versijų apžvalga
+
+| Versija | Pakeitimai |
+|---|---|
+| v1.0 | Pradinė `struct Studentas` versija ir studentų pažymių apdorojimas. |
+| v1.1t | `Studentas` pakeistas į klasę; atlikti `struct` / `class` ir O1 / O2 / O3 veikimo laiko bei vykdomojo failo dydžio palyginimai. |
+| v1.2t | Įgyvendinti kopijavimo konstruktorius, kopijavimo priskyrimas ir destruktorius; pridėti `operator>>` ir `operator<<`. |
+| v1.5t | Pridėta abstrakti `Zmogus` bazinė klasė, iš kurios išvestas `Studentas`. |
+| v2.0t | Pridėta Doxygen HTML dokumentacija, `doctest` vienetiniai testai, CMake / CTest konfigūracija ir naudojimo instrukcija. |
+
+## Diegimas ir paleidimas
+
+Reikia C++17 palaikančio kompiliatoriaus, CMake 3.16 ar naujesnės versijos ir Ninja (jei pasirinktas Ninja generatorius). Windows PowerShell iš projekto aplanko:
+
+```powershell
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+.\build\programa.exe
+```
+
+Programa paprašo pasirinkti `vector` arba `list` darbo režimą. Tada galima įvesti studentų duomenis ranka, sugeneruoti duomenų failą, nuskaityti studentus iš failo, suskirstyti juos į grupes ir išsaugoti rezultatus. Meniu 5 demonstruoja kopijavimą ir srauto operatorius.
+
+### Doxygen dokumentacijos atnaujinimas
+
+Doxygen turi būti įdiegtas ir pasiekiamas per `PATH`. Iš projekto šakninio aplanko paleiskite:
+
+```powershell
+doxygen Doxyfile
+```
+
+HTML pradžios puslapis yra `doxygen/index.html`. Šis sugeneruotas katalogas įtrauktas į repozitoriją, kaip reikalaujama užduotyje.
+
+### Vienetinių testų paleidimas
+
+Testai naudoja `doctest` karkasą, kurio antraštė ir MIT licencija yra `tests/` kataloge. Testai tikrina kopijavimo konstruktorių ir priskyrimą, srauto operatorių skaitymą / rašymą, netaisyklingos eilutės apdorojimą ir paveldėjimą iš abstrakčios klasės. Juos paleidžia `ctest --test-dir build --output-on-failure`. Paleidus testų vykdomąjį failą tiesiogiai, doctest patvirtino 4 testų atvejus ir 18 patikrinimų.
 
 ## Projekto failai
 
@@ -13,6 +51,9 @@ v1.5t versijoje `Studentas` išvedamas iš abstrakčios `Zmogus` bazinės klasė
 - `zmogus.h` ir `zmogus.cpp` – abstrakti bazinė `Zmogus` klasė su bendrais žmogaus duomenimis ir virtualiu spausdinimo metodu.
 - `failai.h` ir `failai.cpp` – failų skaitymas, generavimas, studentų skirstymas ir našumo bandymai.
 - `CMakeLists.txt` – projekto konfigūravimas.
+- `Doxyfile` – Doxygen dokumentacijos nustatymai.
+- `tests/` – `doctest` karkaso antraštė, licencija ir studentų klasės testai.
+- `doxygen/` – sugeneruota HTML dokumentacija, pradedama nuo `index.html`.
 
 ## Paveldėjimas ir abstrakti klasė
 
