@@ -4,6 +4,7 @@
 
 #include <sstream>
 #include <type_traits>
+#include <utility>
 
 static_assert(std::is_abstract<Zmogus>::value,
               "Zmogus turi likti abstrakti klase.");
@@ -24,6 +25,27 @@ TEST_CASE("Studentas kopijuojamas konstruktoriaus ir priskyrimo budu") {
     CHECK(priskirtas.vardas() == "Jonas");
     CHECK((priskirtas.pazymiai() == std::vector<int>{8, 9, 10}));
     CHECK(priskirtas.egzaminas() == 7);
+
+    kopija.setPazymiai({1});
+    CHECK((pradinis.pazymiai() == std::vector<int>{8, 9, 10}));
+
+    priskirtas = priskirtas;
+    CHECK(priskirtas.vardas() == "Jonas");
+}
+
+TEST_CASE("Studentas perkeliamos operacijos issaugo duomenis") {
+    Studentas pradinis("Rita", "Ritaite", {6, 8}, 9);
+    Studentas perkeltas(std::move(pradinis));
+
+    CHECK(perkeltas.vardas() == "Rita");
+    CHECK(perkeltas.pavarde() == "Ritaite");
+    CHECK((perkeltas.pazymiai() == std::vector<int>{6, 8}));
+    CHECK(perkeltas.egzaminas() == 9);
+
+    Studentas priskirtas;
+    priskirtas = std::move(perkeltas);
+    CHECK(priskirtas.vardas() == "Rita");
+    CHECK(priskirtas.egzaminas() == 9);
 }
 
 TEST_CASE("Studento srauto operatoriai palaiko tekstine eilute") {
@@ -41,6 +63,16 @@ TEST_CASE("Studento srauto operatoriai palaiko tekstine eilute") {
     std::ostringstream isvedimoSrautas;
     isvedimoSrautas << studentas;
     CHECK(isvedimoSrautas.str() == "Ona Onaityte 7 8 9 10");
+}
+
+TEST_CASE("Srautinis konstruktorius nuskaito studento eilute") {
+    std::istringstream ivedimoSrautas("Lukas Lukaitis 5 7 8");
+    Studentas studentas(ivedimoSrautas);
+
+    CHECK(studentas.vardas() == "Lukas");
+    CHECK(studentas.pavarde() == "Lukaitis");
+    CHECK((studentas.pazymiai() == std::vector<int>{5, 7}));
+    CHECK(studentas.egzaminas() == 8);
 }
 
 TEST_CASE("Studentas spausdinamas per Zmogus nuoroda") {

@@ -27,13 +27,17 @@ add_executable(programa
 
 target_link_libraries(programa PRIVATE studentas)
 
-if(MSVC)
-    target_compile_options(programa PRIVATE /W4)
-else()
-    target_compile_options(programa PRIVATE -Wall -Wextra)
-endif()
-
 enable_testing()
 add_executable(studentas_testai tests/studentas_testai.cpp)
 target_link_libraries(studentas_testai PRIVATE studentas)
 add_test(NAME studentas_testai COMMAND studentas_testai)
+
+if(MSVC)
+    target_compile_options(programa PRIVATE /W4)
+    target_compile_options(studentas PRIVATE /W4)
+    target_compile_options(studentas_testai PRIVATE /W4)
+else()
+    target_compile_options(programa PRIVATE -Wall -Wextra)
+    target_compile_options(studentas PRIVATE -Wall -Wextra)
+    target_compile_options(studentas_testai PRIVATE -Wall -Wextra)
+endif()

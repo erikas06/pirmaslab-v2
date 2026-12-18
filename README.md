@@ -42,7 +42,7 @@ HTML pradžios puslapis yra `doxygen/index.html`. Šis sugeneruotas katalogas į
 
 ### Vienetinių testų paleidimas
 
-Testai naudoja `doctest` karkasą, kurio antraštė ir MIT licencija yra `tests/` kataloge. Testai tikrina kopijavimo konstruktorių ir priskyrimą, srauto operatorių skaitymą / rašymą, netaisyklingos eilutės apdorojimą ir paveldėjimą iš abstrakčios klasės. Juos paleidžia `ctest --test-dir build --output-on-failure`. Paleidus testų vykdomąjį failą tiesiogiai, doctest patvirtino 4 testų atvejus ir 18 patikrinimų.
+Testai naudoja `doctest` karkasą, kurio antraštė ir MIT licencija yra `tests/` kataloge. Testai tikrina kopijavimo konstruktorių ir priskyrimą, srauto operatorių skaitymą / rašymą, netaisyklingos eilutės apdorojimą ir paveldėjimą iš abstrakčios klasės. Juos paleidžia `ctest --test-dir build --output-on-failure`. Paleidus testų vykdomąjį failą tiesiogiai, doctest patvirtino 6 testų atvejus ir 30 patikrinimų.
 
 ## Projekto failai
 
