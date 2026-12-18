@@ -1,7 +1,10 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 #include "../studentas.h"
+#include "../failai.h"
 
+#include <cstdio>
+#include <fstream>
 #include <sstream>
 #include <type_traits>
 #include <utility>
@@ -95,4 +98,24 @@ TEST_CASE("Netaisyklinga studento eilute nustato srauto klaida") {
     CHECK(studentas.vardas() == "Senas");
     CHECK((studentas.pazymiai() == std::vector<int>{5}));
     CHECK(studentas.egzaminas() == 6);
+}
+
+TEST_CASE("Studentu failo skaitymas panaudoja srauto operatoriu") {
+    const std::string failoVardas = "studentu_skaitymo_testas.txt";
+    {
+        std::ofstream failas(failoVardas);
+        failas << "Vardas Pavarde ND1 ND2 Egzaminas\n";
+        failas << "Asta Onaityte 8 9 10\n";
+    }
+
+    std::vector<Studentas> studentai;
+    const double skaitymoLaikas = skaitytiIsFailo(studentai, failoVardas);
+    std::remove(failoVardas.c_str());
+
+    CHECK(skaitymoLaikas >= 0.0);
+    REQUIRE(studentai.size() == 1);
+    CHECK(studentai[0].vardas() == "Asta");
+    CHECK(studentai[0].pavarde() == "Onaityte");
+    CHECK((studentai[0].pazymiai() == std::vector<int>{8, 9}));
+    CHECK(studentai[0].egzaminas() == 10);
 }

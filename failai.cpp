@@ -323,7 +323,6 @@ namespace {
     template <typename Konteineris>
     MatavimoRezultatai atliktiVienaBandyma(
         const string& duomenuFailas,
-        const string& prefiksas,
         int strategija) {
 
         MatavimoRezultatai rez;
@@ -744,7 +743,6 @@ void vykdytiNasumoTesta() {
                         MatavimoRezultatai v =
                             atliktiVienaBandyma<vector<Studentas>>(
                                 duomenuFailas,
-                                "vector_" + to_string(kiekis),
                                 strategija);
 
                         irasytiCsvEilute(
@@ -757,7 +755,6 @@ void vykdytiNasumoTesta() {
                         MatavimoRezultatai l =
                             atliktiVienaBandyma<list<Studentas>>(
                                 duomenuFailas,
-                                "list_" + to_string(kiekis),
                                 strategija);
 
                         irasytiCsvEilute(
@@ -772,7 +769,6 @@ void vykdytiNasumoTesta() {
                         MatavimoRezultatai l =
                             atliktiVienaBandyma<list<Studentas>>(
                                 duomenuFailas,
-                                "list_" + to_string(kiekis),
                                 strategija);
 
                         irasytiCsvEilute(
@@ -785,7 +781,6 @@ void vykdytiNasumoTesta() {
                         MatavimoRezultatai v =
                             atliktiVienaBandyma<vector<Studentas>>(
                                 duomenuFailas,
-                                "vector_" + to_string(kiekis),
                                 strategija);
 
                         irasytiCsvEilute(
