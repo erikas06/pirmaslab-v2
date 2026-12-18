@@ -6,7 +6,11 @@
 #include <iostream>
 #include <utility>
 
+#ifdef STUDENTAS_AS_STRUCT
+struct Studentas {
+#else
 class Studentas {
+#endif
 private:
     std::string vardas_;
     std::string pavarde_;
