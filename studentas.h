@@ -89,6 +89,9 @@ public:
 
     // Studento duomenų skaitymas
     std::istream& readStudent(std::istream& is);
+
+    friend std::istream& operator>>(std::istream& is, Studentas& studentas);
+    friend std::ostream& operator<<(std::ostream& os, const Studentas& studentas);
 };
 
 #endif

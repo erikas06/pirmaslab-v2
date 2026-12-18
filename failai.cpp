@@ -163,9 +163,9 @@ namespace {
 
         while (getline(failas, eilute)) {
             stringstream ss(eilute);
-            Studentas studentas(ss);
+            Studentas studentas;
 
-            if (!studentas.pazymiai().empty()) {
+            if (ss >> studentas && !studentas.pazymiai().empty()) {
                 studentai.push_back(move(studentas));
             }
         }

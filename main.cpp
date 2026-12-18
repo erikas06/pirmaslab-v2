@@ -6,6 +6,7 @@
 #include <fstream>
 #include <algorithm>
 #include <chrono>
+#include <sstream>
 #include "studentas.h"
 #include "failai.h"
 
@@ -26,6 +27,7 @@ void vykdytiPrograma(Konteineris& studentai) {
              << "2 - Nuskaityti studentus is failo\n"
              << "3 - Generuoti studentu faila\n"
              << "4 - Padalinti studentus i grupes ir irasyti rezultatus\n"
+             << "5 - Demonstruoti kopijavima ir srauto operatorius\n"
              << "0 - Baigti programa\n";
 
         cin >> veiksmas;
@@ -102,6 +104,7 @@ void vykdytiPrograma(Konteineris& studentai) {
                     studentas.generuotiPazymius(kiekis);
                 }
 
+                cout << "Studento duomenys: " << studentas << endl;
                 studentai.push_back(studentas);
 
                 cout << "Studento objekto adresas atmintyje: "
@@ -189,6 +192,33 @@ void vykdytiPrograma(Konteineris& studentai) {
                  << "Studentu grupavimas truko: " << grupavimoLaikas << " s\n"
                  << "Studentu rusiavimas truko: " << rusiavimoLaikas << " s\n"
                  << "Rezultatu irasymas truko: " << irasymoLaikas << " s\n";
+        }
+        else if (veiksmas == 5) {
+            Studentas pradinis("Jonas", "Jonaitis", {8, 9, 10}, 9);
+            Studentas kopija(pradinis);
+            Studentas priskirtas;
+            priskirtas = pradinis;
+
+            cout << "Kopijavimo konstruktorius: " << kopija << endl;
+            cout << "Kopijavimo priskyrimas: " << priskirtas << endl;
+
+            ofstream studentoFailas("studento_operatoriaus_demo.txt");
+            if (studentoFailas.is_open()) {
+                studentoFailas << pradinis << '\n';
+                cout << "Ivesties / isvesties operatoriaus rezultatas "
+                     << "irasytas i studento_operatoriaus_demo.txt\n";
+            }
+            else {
+                cout << "Nepavyko sukurti operatoriaus demonstravimo failo.\n";
+            }
+
+            istringstream duomenuSrautas("Ona Onaityte 7 8 9 10");
+            Studentas nuskaitytas;
+
+            if (duomenuSrautas >> nuskaitytas) {
+                cout << "Nuskaitymas operatoriumi >>: "
+                     << nuskaitytas << endl;
+            }
         }
         else if (veiksmas != 0) {
             cout << "Neteisingas pasirinkimas.\n";

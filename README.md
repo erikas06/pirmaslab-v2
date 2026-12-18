@@ -1,10 +1,10 @@
-﻿# Studentų rezultatų apdorojimo programa – v1.1
+# Studentų rezultatų apdorojimo programa – v1.2t
 
 ## Projekto aprašymas
 
 Programa skirta studentų namų darbų ir egzamino rezultatams įvesti arba nuskaityti, galutiniam balui apskaičiuoti, studentams suskirstyti į grupes ir rezultatams surikiuoti.
 
-v1.1 versijoje Studentas realizuotas kaip klasė su privačiais duomenimis. Programoje galima rinktis std::vector arba std::list ir išbandyti tris studentų skirstymo strategijas.
+v1.2t versijoje tęsiama v1.1 klasės realizacija. Studentas turi Rule of Three metodus: kopijavimo konstruktorių, kopijavimo priskyrimo operatorių ir destruktorių. Taip pat perkrauti >> ir << srauto operatoriai, kad studento duomenis būtų galima nuskaityti ir išvesti C++ srautais.
 
 ## Projekto failai
 
@@ -13,7 +13,7 @@ v1.1 versijoje Studentas realizuotas kaip klasė su privačiais duomenimis. Prog
 - failai.h ir failai.cpp – failų skaitymas, generavimas, studentų skirstymas ir našumo bandymai.
 - CMakeLists.txt – projekto konfigūravimas ir struct/class kompiliavimo parinktis.
 
-## Pagrindiniai v1.1 pakeitimai
+## Pagrindiniai v1.2 pakeitimai
 
 - struct Studentas pakeistas į class Studentas.
 - Duomenų nariai yra private dalyje.
@@ -21,6 +21,32 @@ v1.1 versijoje Studentas realizuotas kaip klasė su privačiais duomenimis. Prog
 - Įgyvendinti kopijavimo ir perkėlimo priskyrimo operatoriai bei destruktorius.
 - Pridėti getteriai ir setteriai.
 - Pridėtas kompiliavimo pasirinkimas, leidžiantis tą pačią Studentas realizaciją kompiliuoti kaip struct arba class.
+- Pridėti operator>> ir operator<<; failo skaitymas ir ekrano išvestis naudoja šiuos operatorius.
+- Meniu punktas 5 parodo kopijavimo konstruktorių, kopijavimo priskyrimą, nuskaitymą iš srauto bei įrašymą į ekraną ir failą.
+
+## Kopijavimo ir srauto metodai
+
+| Metodas | Paskirtis | Kaip parodomas programoje |
+|---|---|---|
+| Kopijavimo konstruktorius | Sukuria naują studentą, nukopijuodamas kito objekto duomenis. | Meniu 5: `Studentas kopija(pradinis)`. |
+| Kopijavimo priskyrimas | Nukopijuoja kito objekto duomenis jau sukurtam objektui. | Meniu 5: `priskirtas = pradinis`. |
+| Destruktorius | Objekto veikimo srities pabaigoje užbaigia jo gyvavimo laiką; `string` ir `vector` atmintį atlaisvina patys. | Meniu 5 objektai sunaikinami automatiškai, kai baigiasi veiksmo blokas. |
+| `operator>>` | Skaito eilutę `vardas pavardė pažymiai... egzaminas`; paskutinis skaičius yra egzamino pažymys. | Naudojamas skaitant studentų failą ir meniu 5 `istringstream` pavyzdyje. |
+| `operator<<` | Įrašo studentą ta pačia tarpais atskirta eilutės forma. | Naudojamas ekrane rodomam studentui ir demonstraciniam failui. |
+
+Operatoriai naudojami ir įprastame programos darbe: `operator>>` skaito studentus iš failo, o `operator<<` rodo rankiniu būdu įvestą studentą ekrane. Formatas išsaugo esamą tekstinių studentų failų struktūrą.
+
+### Duomenų įvestis ir išvestis
+
+| Veiksmas | Kur duomenys ateina / keliauja | Programos vieta |
+|---|---|---|
+| Rankinė įvestis | Vartotojas suveda vardą, pavardę, namų darbų pažymius ir egzaminą klaviatūra. | `main.cpp`, pagrindinio darbo režimo meniu. |
+| Automatinė įvestis | Programa sugeneruoja pažymius arba studentų duomenų failą. | `generuotiPazymius` ir failo generavimo meniu punktas. |
+| Įvestis iš failo | Studentų eilutės nuskaitomos per `operator>>`. | `failai.cpp`, studentų failo skaitymo funkcija. |
+| Išvestis į ekraną | Studentas rodomas per `operator<<`; rezultatai pateikiami meniu. | `main.cpp`. |
+| Išvestis į failą | Grupavimo rezultatai įrašomi į rezultatų failus; meniu 5 įrašo operatoriaus pavyzdį. | `failai.cpp` ir `main.cpp`. |
+
+Meniu punktas 5 leidžia pamatyti kopijavimo metodų ir srauto operatorių veikimą. Pagrindinis darbo procesas ir studentų skirstymo funkcijos išlieka tokie patys kaip v1.1.
 
 ## Reikalavimai
 
@@ -134,3 +160,9 @@ O2 sukūrė mažiausią vykdomąjį failą. 1 000 000 studentų bandyme O3 buvo 
 - palyginimas_O1_O2_O3_dydziai.csv – O1, O2 ir O3 vykdomųjų failų dydžiai.
 
 Kiekviename benchmark CSV pateikti penki atskiri bandymai ir atskiros vidurkio eilutės. Išsamų rezultatų palyginimą galima atkurti iš šių CSV failų.
+
+## Našumo rezultatų diagrama
+
+Toliau pateiktas grupavimo laikų grafikas yra ankstesnio našumo bandymo vizualizacija. Skaičių lentelės ir CSV failai aukščiau nurodo v1.1t matavimus; grafikas yra vaizdinė ankstesnio projekto analizės medžiaga.
+
+![Studentų grupavimo laikai skirtingiems konteineriams ir strategijoms](docs/grouping.png)

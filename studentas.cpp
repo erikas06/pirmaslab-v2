@@ -17,27 +17,54 @@ void Studentas::generuotiPazymius(int kiekis) {
 
 // Studento duomenų skaitymas iš srauto
 std::istream& Studentas::readStudent(std::istream& is) {
+    return is >> *this;
+}
+
+std::istream& operator>>(std::istream& is, Studentas& studentas) {
     std::string eilute;
-    std::getline(is, eilute);
+    if (!std::getline(is >> std::ws, eilute)) {
+        return is;
+    }
 
     std::istringstream eilutesSrautas(eilute);
+    std::string vardas;
+    std::string pavarde;
 
-    eilutesSrautas >> vardas_ >> pavarde_;
-
-    nd_.clear();
+    if (!(eilutesSrautas >> vardas >> pavarde)) {
+        is.setstate(std::ios::failbit);
+        return is;
+    }
 
     int pazymys;
-    std::vector<int> visiPazymiai;
+    std::vector<int> pazymiai;
 
     while (eilutesSrautas >> pazymys) {
-        visiPazymiai.push_back(pazymys);
+        pazymiai.push_back(pazymys);
     }
 
-    if (!visiPazymiai.empty()) {
-        egzaminas_ = visiPazymiai.back();
-        visiPazymiai.pop_back();
-        nd_ = visiPazymiai;
+    if (!eilutesSrautas.eof() || pazymiai.empty()) {
+        is.setstate(std::ios::failbit);
+        return is;
     }
+
+    int egzaminas = pazymiai.back();
+    pazymiai.pop_back();
+
+    studentas.setVardas(vardas);
+    studentas.setPavarde(pavarde);
+    studentas.setPazymiai(pazymiai);
+    studentas.setEgzaminas(egzaminas);
 
     return is;
+}
+
+std::ostream& operator<<(std::ostream& os, const Studentas& studentas) {
+    os << studentas.vardas() << ' ' << studentas.pavarde();
+
+    for (int pazymys : studentas.pazymiai()) {
+        os << ' ' << pazymys;
+    }
+
+    os << ' ' << studentas.egzaminas();
+    return os;
 }
