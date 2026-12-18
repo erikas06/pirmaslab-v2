@@ -83,7 +83,7 @@ Automatinis bandymas naudoja 100 000 ir 1 000 000 studentų rinkinius. Kiekviena
 
 Lyginami std::vector ir std::list konteineriai bei trys studentų skirstymo strategijos. Tikrinamas grupių dydis ir studentų duomenų kontrolinės sumos. Matuojamas failo nuskaitymas, grupavimas ir rūšiavimas. Rezultatų failų įrašymas šiame bandyme sąmoningai neatliekamas, todėl CSV stulpelio irasymas_s reikšmė yra 0.000000 ir neturi būti interpretuojama kaip išmatuotas įrašymo laikas.
 
-Struct/class ir O1/O2/O3 lentelėse žemiau pateikti tik 3 strategijos penkių pakartojimų vidurkiai. Konteineriai ir studentų kiekiai pateikiami atskirai, jų rezultatai nesuplakti.
+Struct/class palyginime visiems variantams naudotas tas pats konteineris – vector. Pagal matuotą grupavimo laiką 2 strategija buvo greičiausia šiame konteineryje abiem studentų dydžiams, todėl struct, class ir O1/O2/O3 palyginimai pateikiami su ta pačia strategija. Lentelėse nurodyti penkių pakartojimų vidurkiai.
 
 ## Struct ir class palyginimo rezultatai
 
@@ -91,39 +91,29 @@ Laikai sekundėmis, EXE dydis baitais. Abu variantai kompiliuoti Release režimu
 
 | Variantas | Studentų skaičius | Konteineris | Nuskaitymas / grupavimas / rūšiavimas (s) | EXE dydis (baitais) |
 |---|---:|---|---:|---:|
-| struct | 100 000 | vector | 0.366293 / 0.014720 / 0.099393 | 353605 |
-| struct | 100 000 | list | 0.350239 / 0.005844 / 0.085623 | 353605 |
-| struct | 1 000 000 | vector | 3.604776 / 0.151879 / 1.544439 | 353605 |
-| struct | 1 000 000 | list | 3.792124 / 0.064560 / 1.484616 | 353605 |
-| class | 100 000 | vector | 0.359786 / 0.012871 / 0.095803 | 353605 |
-| class | 100 000 | list | 0.358960 / 0.006038 / 0.082627 | 353605 |
-| class | 1 000 000 | vector | 3.403962 / 0.134309 / 1.471509 | 353605 |
-| class | 1 000 000 | list | 3.419205 / 0.061352 / 1.277124 | 353605 |
+| struct | 100 000 | vector, strategija 2 | 0.349468 / 0.011645 / 0.097592 | 353605 |
+| struct | 1 000 000 | vector, strategija 2 | 3.546144 / 0.116742 / 1.623699 | 353605 |
+| class | 100 000 | vector, strategija 2 | 0.357677 / 0.011517 / 0.088818 | 353605 |
+| class | 1 000 000 | vector, strategija 2 | 3.395811 / 0.101748 / 1.438941 | 353605 |
 
 ## O1, O2 ir O3 palyginimo rezultatai
 
-Šio palyginimo programos kompiliuotos kaip class variantas. Laikai sekundėmis, EXE dydis baitais. Kiekviena eilutė rodo 3 strategijos vidurkį konkrečiam konteineriui ir studentų skaičiui.
+Šio palyginimo programos kompiliuotos kaip class variantas. Laikai sekundėmis, EXE dydis baitais. Kiekviena eilutė rodo vector konteinerio ir 2 strategijos vidurkį konkrečiam studentų skaičiui.
 
-| Optimizacija | Studentų skaičius | Konteineris | Nuskaitymas / grupavimas / rūšiavimas (s) | EXE dydis (baitais) |
+| Optimizacija | Studentų skaičius | Konteineris ir strategija | Nuskaitymas / grupavimas / rūšiavimas (s) | EXE dydis (baitais) |
 |---|---:|---|---:|---:|
-| O1 | 100 000 | vector | 0.355836 / 0.014580 / 0.112130 | 333309 |
-| O1 | 100 000 | list | 0.354782 / 0.006601 / 0.102068 | 333309 |
-| O1 | 1 000 000 | vector | 3.503062 / 0.162146 / 1.678651 | 333309 |
-| O1 | 1 000 000 | list | 3.824095 / 0.072749 / 2.006950 | 333309 |
-| O2 | 100 000 | vector | 0.346841 / 0.012804 / 0.101225 | 284389 |
-| O2 | 100 000 | list | 0.344790 / 0.006578 / 0.091058 | 284389 |
-| O2 | 1 000 000 | vector | 3.689979 / 0.182688 / 1.705612 | 284389 |
-| O2 | 1 000 000 | list | 3.684875 / 0.079940 / 1.759033 | 284389 |
-| O3 | 100 000 | vector | 0.343173 / 0.013716 / 0.089841 | 353605 |
-| O3 | 100 000 | list | 0.367678 / 0.006750 / 0.087393 | 353605 |
-| O3 | 1 000 000 | vector | 3.532130 / 0.154942 / 1.525854 | 353605 |
-| O3 | 1 000 000 | list | 3.581536 / 0.068274 / 1.392500 | 353605 |
+| O1 | 100 000 | vector, strategija 2 | 0.350273 / 0.013576 / 0.097518 | 333309 |
+| O1 | 1 000 000 | vector, strategija 2 | 4.590992 / 0.142116 / 2.022298 | 333309 |
+| O2 | 100 000 | vector, strategija 2 | 0.346581 / 0.011193 / 0.097195 | 284389 |
+| O2 | 1 000 000 | vector, strategija 2 | 3.780969 / 0.132709 / 1.883049 | 284389 |
+| O3 | 100 000 | vector, strategija 2 | 0.360435 / 0.011446 / 0.095224 | 353605 |
+| O3 | 1 000 000 | vector, strategija 2 | 3.685860 / 0.113370 / 1.585022 | 353605 |
 
 ## Rezultatų aptarimas
 
-Struct ir class vykdomųjų failų dydis šiuose bandymuose vienodas. Laikų skirtumai yra nedideli ir nėra pakankami teigti, kad vienas raktažodis savaime yra greitesnis; abiejų variantų laikas priklauso ir nuo sistemos apkrovos bei failų skaitymo sąlygų.
+Struct ir class vykdomųjų failų dydis šiuose bandymuose vienodas. Class variantas 1 000 000 studentų bandyme turėjo trumpesnį nuskaitymo, grupavimo ir rūšiavimo laiką, tačiau šie matavimai viename kompiuteryje neįrodo, kad class raktažodis savaime yra greitesnis. Abiejų variantų kodas ir duomenys vienodi, o laikus gali paveikti sistemos apkrova bei failų skaitymo sąlygos.
 
-O2 sukūrė mažiausią vykdomąjį failą. O3 kai kuriose rūšiavimo eilutėse buvo greitesnis, tačiau O1, O2 ir O3 rezultatai neparodo vieno optimizavimo lygio, kuris būtų greičiausias visoms operacijoms, abiem konteineriams ir abiem duomenų dydžiams. Todėl lenteles reikia vertinti pagal atskirą operaciją, konteinerį ir studentų skaičių.
+O2 sukūrė mažiausią vykdomąjį failą. 1 000 000 studentų bandyme O3 buvo greičiausias grupuojant ir rūšiuojant, o O1 turėjo ilgesnius laikus. Nuskaitymo rezultatai svyravo, todėl optimizavimo lygius reikia vertinti pagal atskirą operaciją ir duomenų dydį.
 
 ## Testavimo aplinka
 
