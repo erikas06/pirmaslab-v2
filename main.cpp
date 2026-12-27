@@ -9,6 +9,7 @@
 #include <sstream>
 #include "studentas.h"
 #include "failai.h"
+#include "balai.h"
 
 using namespace std;
 using Laikrodis = chrono::high_resolution_clock;
@@ -261,27 +262,11 @@ void vykdytiPrograma(Konteineris& studentai) {
         if (s.pazymiai().empty())
             continue;
 
-        double ndVidurkis = 0.0;
-
-        for (int pazymys : s.pazymiai())
-            ndVidurkis += pazymys;
-
-        ndVidurkis /= s.pazymiai().size();
-
-        vector<int> pazymiai = s.pazymiai();
-        sort(pazymiai.begin(), pazymiai.end());
-
-        double ndMediana;
-        size_t n = pazymiai.size();
-
-        if (n % 2 == 1)
-            ndMediana = pazymiai[n / 2];
-        else
-            ndMediana = (pazymiai[n / 2 - 1] + pazymiai[n / 2]) / 2.0;
-
-        double galutinis = pasirinkimas == 1
-            ? 0.4 * ndVidurkis + 0.6 * s.egzaminas()
-            : 0.4 * ndMediana + 0.6 * s.egzaminas();
+        double galutinis = apskaiciuotiGalutiniBala(
+            s.pazymiai().data(),
+            s.pazymiai().size(),
+            s.egzaminas(),
+            pasirinkimas == 2 ? 1 : 0);
 
         galutiniaiRezultatai.push_back({s, galutinis});
     }

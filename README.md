@@ -1,4 +1,4 @@
-# Studentų rezultatų apdorojimo programa – v2.0t
+# Studentų rezultatų apdorojimo programa – v3.0
 
 ## Projekto aprašymas
 
@@ -15,9 +15,16 @@ v1.5t versijoje `Studentas` išvedamas iš abstrakčios `Zmogus` bazinės klasė
 | v1.1t | `Studentas` pakeistas į klasę; atlikti `struct` / `class` ir O1 / O2 / O3 veikimo laiko bei vykdomojo failo dydžio palyginimai. |
 | v1.2t | Įgyvendinti kopijavimo konstruktorius, kopijavimo priskyrimas ir destruktorius; pridėti `operator>>` ir `operator<<`. |
 | v1.5t | Pridėta abstrakti `Zmogus` bazinė klasė, iš kurios išvestas `Studentas`. |
-| v2.0t | Pridėta Doxygen HTML dokumentacija, `doctest` vienetiniai testai, CMake / CTest konfigūracija ir naudojimo instrukcija. |
+| v2.0 | Pridėta Doxygen HTML dokumentacija, `doctest` vienetiniai testai ir CMake / CTest konfigūracija. |
+| v3.0 | Sukurtas Windows `Setup.exe` diegiklis, Start meniu ir darbalaukio nuorodos, pašalinimo įrašas, administratoriaus teisių manifestas ir naudojamas `balai.dll` modulis. |
 
-## Diegimas ir paleidimas
+## Diegimas Windows sistemoje
+
+Atsisiųskite `Setup-v3.0.exe` iš v3.0 GitHub release ir paleiskite. Patvirtinus administratoriaus teisių užklausą, programa įdiegiama į `C:\Program Files\VU\Vardenis-Pavardenis`. Diegiklis sukuria nuorodą Start meniu aplanke **VU → Vardenis-Pavardenis** ir leidžia sukurti nuorodą darbalaukyje. Pašalinimas pasiekiamas Windows įdiegtų programų sąraše.
+
+Išsami vartotojo instrukcija pateikta faile [NAUDOJIMO_INSTRUKCIJA.md](NAUDOJIMO_INSTRUKCIJA.md).
+
+## Kompiliavimas ir paleidimas iš šaltinių
 
 Reikia C++17 palaikančio kompiliatoriaus, CMake 3.16 ar naujesnės versijos ir Ninja (jei pasirinktas Ninja generatorius). Windows PowerShell iš projekto aplanko:
 
